@@ -1,0 +1,16 @@
+* text=auto
+*.cs text diff=csharp
+*.sh text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text=auto eol=lf
+*.meta text eol=lf
+*.mat text eol=lf
+*.blend binary
+*.fbx binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary

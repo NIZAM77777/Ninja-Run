@@ -1,0 +1,127 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace LittleNinja
+{
+    /// <summary>
+    /// Puts one painting behind a level so that it fits any landscape screen.
+    /// The picture is split along the back edge of its floor. Everything above that line stays with the camera as the
+    /// distant view; the floor itself is laid along the level, so it scrolls under the fighters' feet, repeated
+    /// mirror-image for as long as the level runs. Both parts share the same camera maths: on a 16:9 screen the
+    /// painting is shown exactly as painted, and wider phones lose a little sky instead of stretching the picture.
+    /// </summary>
+    [DefaultExecutionOrder(150)]
+    public class PaintedStage : MonoBehaviour
+    {
+        public Camera cam;
+        public Texture2D art;
+        // the texture from top to bottom: spare sky, the painting, a dark strip under it (all in painting pixels)
+        public float cols = 1672f, rows = 941f, skyRows = 860f, underRows = 60f;
+        public float feetRow = 750f;      // painting row the characters stand on
+        public float edgeRow = 718f;      // back edge of the painted floor
+        public float groundY, xMin, xMax, tileCentre;
+        public float farDepth = 60f;
+
+        Transform _far, _floor;
+        Mesh _farMesh, _floorMesh;
+        float _aspect = -1f;
+
+        public static PaintedStage Create(Transform root, Camera cam, Texture2D art, float xMin, float xMax, float groundY = 0f)
+        {
+            var go = new GameObject("PaintedStage");
+            go.transform.SetParent(root, false);
+            var s = go.AddComponent<PaintedStage>();
+            s.cam = cam; s.art = art; s.xMin = xMin; s.xMax = xMax; s.groundY = groundY;
+            art.wrapMode = TextureWrapMode.Mirror;
+            s._far = Layer("Far", cam.transform, art, 1000, out s._farMesh);
+            s._floor = Layer("Floor", go.transform, art, 1010, out s._floorMesh);
+            s.Rebuild();
+            s.LateUpdate();
+            return s;
+        }
+
+        static Transform Layer(string name, Transform parent, Texture2D art, int queue, out Mesh mesh)
+        {
+            var go = new GameObject("Painted" + name);
+            go.transform.SetParent(parent, false);
+            mesh = new Mesh { name = "Painted" + name };
+            mesh.MarkDynamic();
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = new Material(Mats.Sprite(Color.white)) { mainTexture = art, renderQueue = queue };
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+            return go.transform;
+        }
+
+        float V(float row) { return 1f - (skyRows + row) / (skyRows + rows + underRows); }
+
+        /// <summary>Screen height (0 = bottom, 1 = top) of the ground line for a camera this far above the ground.</summary>
+        static float GroundLine(CameraRig rig, float camAboveGround, float half)
+        {
+            return 0.5f - 0.5f * Mathf.Tan(Mathf.Atan(camAboveGround / rig.distance) - rig.tilt * Mathf.Deg2Rad) / half;
+        }
+
+        void Rebuild()
+        {
+            var rig = CameraRig.I;
+            if (rig == null) return;
+            _aspect = cam.aspect;
+            float half = Mathf.Tan(rig.fov * 0.5f * Mathf.Deg2Rad);
+            float fit = Mathf.Max(1f, _aspect / (cols / rows));          // painting height, in screen heights
+
+            // ---- distant view: a sheet in camera space. y = 0 is the row the characters stand on.
+            float ph = fit * 2f * farDepth * half, pw = ph * cols / rows;
+            float top = (feetRow + skyRows) / rows * ph, bottom = (feetRow - rows - underRows) / rows * ph;
+            _farMesh.Clear();
+            _farMesh.SetVertices(new List<Vector3> { new Vector3(-1.5f * pw, bottom, 0f), new Vector3(1.5f * pw, bottom, 0f), new Vector3(-1.5f * pw, top, 0f), new Vector3(1.5f * pw, top, 0f) });
+            _farMesh.SetUVs(0, new List<Vector2> { new Vector2(-1f, 0f), new Vector2(2f, 0f), new Vector2(-1f, 1f), new Vector2(2f, 1f) });
+            _farMesh.SetColors(new List<Color> { Color.white, Color.white, Color.white, Color.white });
+            _farMesh.SetTriangles(new List<int> { 0, 2, 1, 1, 2, 3 }, 0);
+            _farMesh.RecalculateBounds();
+
+            // ---- floor: a strip on the gameplay plane, each row placed where the camera sees that row of the painting
+            float g0 = GroundLine(rig, rig.heightOffset, half);
+            float width = fit * (cols / rows) * 2f * rig.distance * half;   // one painting, measured along the level
+            float x0 = xMin - width, x1 = xMax + width;
+            float u0 = (x0 - tileCentre) / width + 0.5f, u1 = (x1 - tileCentre) / width + 0.5f;
+            var verts = new List<Vector3>(); var uvs = new List<Vector2>(); var cols32 = new List<Color>(); var tris = new List<int>();
+            var rowList = new List<float> { edgeRow - 5f, edgeRow + 1f };
+            const int steps = 10;
+            for (int i = 1; i <= steps; i++) rowList.Add(Mathf.Lerp(edgeRow + 1f, rows + underRows - 1f, i / (float)steps));
+            float y = 0f;
+            for (int i = 0; i <= rowList.Count; i++)
+            {
+                bool skirt = i == rowList.Count;                            // dark skirt far below the screen
+                float r = rowList[Mathf.Min(i, rowList.Count - 1)];
+                if (!skirt)
+                {
+                    float f = g0 + (feetRow - r) / rows * fit;
+                    y = groundY + rig.heightOffset - rig.distance * Mathf.Tan(Mathf.Atan((0.5f - f) * 2f * half) + rig.tilt * Mathf.Deg2Rad);
+                }
+                else y -= 16f;
+                var c = new Color(1f, 1f, 1f, i == 0 ? 0f : 1f);
+                verts.Add(new Vector3(x0, y, 0f)); verts.Add(new Vector3(x1, y, 0f));
+                uvs.Add(new Vector2(u0, V(r))); uvs.Add(new Vector2(u1, V(r)));
+                cols32.Add(c); cols32.Add(c);
+                if (i > 0) { int b = i * 2; tris.Add(b - 2); tris.Add(b - 1); tris.Add(b); tris.Add(b - 1); tris.Add(b + 1); tris.Add(b); }
+            }
+            _floorMesh.Clear();
+            _floorMesh.SetVertices(verts); _floorMesh.SetUVs(0, uvs); _floorMesh.SetColors(cols32); _floorMesh.SetTriangles(tris, 0);
+            _floorMesh.RecalculateBounds();
+        }
+
+        void LateUpdate()
+        {
+            var rig = CameraRig.I;
+            if (rig == null || cam == null || _far == null) return;
+            if (Mathf.Abs(cam.aspect - _aspect) > 0.0005f) Rebuild();
+            float half = Mathf.Tan(rig.fov * 0.5f * Mathf.Deg2Rad);
+            float g = GroundLine(rig, cam.transform.position.y - groundY, half);
+            _far.localPosition = new Vector3(0f, (g - 0.5f) * 2f * farDepth * half, farDepth);
+            _far.localRotation = Quaternion.identity;
+        }
+
+        void OnDestroy() { if (_far != null) Destroy(_far.gameObject); }
+    }
+}

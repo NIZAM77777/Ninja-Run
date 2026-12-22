@@ -1,0 +1,621 @@
+{
+ "props": [
+  {
+   "prop": "Arrow",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "ArrowTrap",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": [
+    {
+     "part": "ArrowTrap",
+     "x": 0.0,
+     "y": 0.800000011920929,
+     "z": -0.44999998807907104,
+     "r": 0.45,
+     "c": "#ff5442"
+    }
+   ]
+  },
+  {
+   "prop": "Bamboo",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Bamboo",
+     "file": "Bamboo.png",
+     "w": 5.3090909090909095,
+     "h": 6.836363636363636,
+     "px": 2.7549047756195066,
+     "py": 0.07977399948984384,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "Banner",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Barrel",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Boulder",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Boulder",
+     "file": "Boulder.png",
+     "w": 3.347058823529412,
+     "h": 1.6058823529411765,
+     "px": 1.6539094734191895,
+     "py": 0.16988218735903501,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "BreakableFloor",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": [
+    {
+     "part": "Glow",
+     "x": 0.0,
+     "y": -0.25,
+     "z": -0.699999988079071,
+     "r": 0.7,
+     "c": "#ff5442"
+    }
+   ]
+  },
+  {
+   "prop": "Bridge",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Crate",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "FallingRock",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "FirePit",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": [
+    {
+     "part": "Base",
+     "x": 0.0,
+     "y": 0.550000011920929,
+     "z": -0.20000000298023224,
+     "r": 1.25,
+     "c": "#ff851a"
+    }
+   ]
+  },
+  {
+   "prop": "FortGate",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Frame",
+     "file": "FortGate_Frame.png",
+     "w": 9.663636363636364,
+     "h": 7.236363636363636,
+     "px": 4.833736209869385,
+     "py": 0.2177213418483734,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": [
+      {
+       "part": "Frame",
+       "x": -1.5,
+       "y": 2.884847916662693,
+       "z": 0.0,
+       "r": 1.3,
+       "c": "#ff851a"
+      },
+      {
+       "part": "Frame",
+       "x": 1.5,
+       "y": 2.884847916662693,
+       "z": 0.0,
+       "r": 1.3,
+       "c": "#ff851a"
+      }
+     ]
+    },
+    {
+     "part": "Doors",
+     "file": "FortGate_Doors.png",
+     "w": 3.1545454545454548,
+     "h": 3.8,
+     "px": 1.5756955432891846,
+     "py": 0.06077695332467556,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "Grass",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Grass",
+     "file": "Grass.png",
+     "w": 1.915,
+     "h": 0.785,
+     "px": 0.9509412336349488,
+     "py": 0.10825451157987118,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "GrassCap",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Jar",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Ladder",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "LanternPost",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": [
+    {
+     "part": "Lantern",
+     "x": -0.6800000071525574,
+     "y": 1.8200000524520874,
+     "z": -0.12999999523162842,
+     "r": 1.0,
+     "c": "#ffbd52"
+    }
+   ]
+  },
+  {
+   "prop": "Lever",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "MovingPlatform",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Pagoda",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Pagoda",
+     "file": "Pagoda.png",
+     "w": 5.9,
+     "h": 9.43,
+     "px": 2.9510481643676756,
+     "py": 0.49501929312944415,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": [
+      {
+       "part": "Pagoda",
+       "x": -0.75,
+       "y": 1.194199115037918,
+       "z": 0.0,
+       "r": 0.8,
+       "c": "#ffbd52"
+      },
+      {
+       "part": "Pagoda",
+       "x": 0.75,
+       "y": 1.194199115037918,
+       "z": 0.0,
+       "r": 0.8,
+       "c": "#ffbd52"
+      },
+      {
+       "part": "Pagoda",
+       "x": -0.5899999737739563,
+       "y": 3.4517416656017303,
+       "z": 0.0,
+       "r": 0.8,
+       "c": "#ffbd52"
+      },
+      {
+       "part": "Pagoda",
+       "x": 0.5899999737739563,
+       "y": 3.4517416656017303,
+       "z": 0.0,
+       "r": 0.8,
+       "c": "#ffbd52"
+      },
+      {
+       "part": "Pagoda",
+       "x": -0.46000000834465027,
+       "y": 5.348774820566177,
+       "z": 0.0,
+       "r": 0.8,
+       "c": "#ffbd52"
+      },
+      {
+       "part": "Pagoda",
+       "x": 0.46000000834465027,
+       "y": 5.348774820566177,
+       "z": 0.0,
+       "r": 0.8,
+       "c": "#ffbd52"
+      }
+     ]
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "Platform",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Platform_Ice",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Platform_Stone",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": [
+    {
+     "part": "Platform_Stone",
+     "x": 0.0,
+     "y": -0.12999999523162842,
+     "z": -0.6200000047683716,
+     "r": 0.5,
+     "c": "#ffd66b"
+    }
+   ]
+  },
+  {
+   "prop": "Platform_Wood",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Rope",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "SawTrap",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Blade",
+     "file": "SawTrap_Blade.png",
+     "w": 1.32,
+     "h": 1.32,
+     "px": 0.6607259202003479,
+     "py": 0.6607259202003479,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    },
+    {
+     "part": "Rail",
+     "file": "SawTrap_Rail.png",
+     "w": 3.445,
+     "h": 0.38,
+     "px": 1.7213825273513794,
+     "py": 0.0810456720367074,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "Shrine",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Shrine",
+     "file": "Shrine.png",
+     "w": 5.575,
+     "h": 4.758333333333334,
+     "px": 2.7859318542480467,
+     "py": 0.3502492762356997,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": [
+      {
+       "part": "Shrine",
+       "x": -1.850000023841858,
+       "y": 1.9419742822647097,
+       "z": 0.0,
+       "r": 1.1,
+       "c": "#ffbd52"
+      },
+      {
+       "part": "Shrine",
+       "x": 1.8500000238418575,
+       "y": 1.9419742822647097,
+       "z": 0.0,
+       "r": 1.1,
+       "c": "#ffbd52"
+      }
+     ]
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "Spikes",
+   "kind": "mesh",
+   "folder": "Props",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Statue",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Statue",
+     "file": "Statue.png",
+     "w": 1.635,
+     "h": 2.41,
+     "px": 0.8426290440559387,
+     "py": 0.1154612560942769,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "StoneLantern",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "StoneLantern",
+     "file": "StoneLantern.png",
+     "w": 1.1227272727272728,
+     "h": 2.2,
+     "px": 0.5613961505889893,
+     "py": 0.10206273125484586,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": [
+      {
+       "part": "StoneLantern",
+       "x": 0.0,
+       "y": 1.237064454704523,
+       "z": 0.0,
+       "r": 0.9,
+       "c": "#ffbd52"
+      }
+     ]
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "SwingBlade",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Arm",
+     "file": "SwingBlade_Arm.png",
+     "w": 1.5823529411764705,
+     "h": 2.5176470588235293,
+     "px": 0.7900521445274353,
+     "py": 2.361064939498901,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    },
+    {
+     "part": "Mount",
+     "file": "SwingBlade_Mount.png",
+     "w": 0.7058823529411765,
+     "h": 0.5058823529411764,
+     "px": 0.3533912289142609,
+     "py": 0.14339121311903,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "Sword_Crimson",
+   "kind": "mesh",
+   "folder": "Weapons",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Sword_Iron",
+   "kind": "mesh",
+   "folder": "Weapons",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Sword_Shadow",
+   "kind": "mesh",
+   "folder": "Weapons",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Sword_Training",
+   "kind": "mesh",
+   "folder": "Weapons",
+   "sprites": [],
+   "glows": []
+  },
+  {
+   "prop": "Torii",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Torii",
+     "file": "Torii.png",
+     "w": 6.508333333333334,
+     "h": 5.375,
+     "px": 3.2542958545684812,
+     "py": 0.10152868807315826,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "Tree",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Tree",
+     "file": "Tree.png",
+     "w": 7.02,
+     "h": 7.24,
+     "px": 3.419221668243408,
+     "py": 0.16109147548675537,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": []
+    }
+   ],
+   "glows": []
+  },
+  {
+   "prop": "Watchtower",
+   "kind": "sprite",
+   "folder": "Props",
+   "sprites": [
+    {
+     "part": "Watchtower",
+     "file": "Watchtower.png",
+     "w": 4.316666666666666,
+     "h": 9.166666666666666,
+     "px": 2.1574778842926023,
+     "py": 0.269511632360518,
+     "ox": 0.0,
+     "oy": 0.0,
+     "oz": 0.0,
+     "glows": [
+      {
+       "part": "Watchtower",
+       "x": 0.949999988079071,
+       "y": 5.602187365293503,
+       "z": 0.0,
+       "r": 1.1,
+       "c": "#ffbd52"
+      }
+     ]
+    }
+   ],
+   "glows": []
+  }
+ ]
+}
